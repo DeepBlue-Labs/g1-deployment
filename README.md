@@ -1,14 +1,14 @@
 # Unitree G1 29 自由度步行与全身动作跟踪
 
-用手柄控制 G1 前进、侧移和转向，在步行中触发一段全身动作或双肩手势，播放结束后回到步行状态，速度指令保持为零。这个 C++17 部署工程默认使用 UniLab G1AmpGuardFlat 架拳步行策略，随包提供 SAC、动作轨迹和 MuJoCo 场景，可以先在 Linux 上验证策略，再用同一份配置在 Jetson Orin NX 上做推理自检。
+G1 从仰卧起身，切换步行策略，在行走中承受水平推力、执行全身动作，再继续前进。下图用两个视角同步展示一次完整的 MuJoCo 仿真。
+
+![G1 双手平放仰卧，起身后切换策略，以 SAC 行走、受推、执行 wx145 并恢复行走](simulate/demos/g1-unitree-getup-handoff.gif)
+
+**从仰卧到恢复行走**　AMP Guard 100200 负责起身。站稳后，机器人在零速下切换策略，再由 SAC 30000 接收 0.60 m/s 的前进指令。橙色箭头标记一次 10 N·s 的水平冲量。切入 wx145 时速度指令归零，动作结束后回到 SAC，收到新指令才继续前进。
 
 [首次运行](#首次运行) · [官方与自研控制交接](#官方与自研控制交接) · [按键](#按键) · [选择策略](#选择策略) · [实机部署](#实机部署) · [接入新策略](#接入新策略)
 
-![G1 在 MuJoCo 中从 SAC 步行切换到 wx145 全身动作，再恢复步行的三个同步视角](simulate/demos/g1-sac-wx145-multiview.gif)
-
-**SAC 步行与 wx145 全身跟踪**　三个视角同步回放同一次 MuJoCo 仿真。SAC 30000 以 0.60 m/s 的前进指令行走，仿真第 4 秒切入 wx145 并清零指令，第 6 秒回到 SAC。录制脚本随后重新给速，手动操作时需要重新按键或推动摇杆。
-
-下方 GIF 均由本工程的仿真轨迹渲染。画面底部的 `CMD` 表示前向速度指令，右下角是仿真时间。演示使用的 SAC 模型可通过 `--policy sac_2026-12-04_08-29-10_model30000` 选择，默认部署策略仍为 AMP Guard 100200。
+本工程用 C++17 实现手柄控制、步行和全身动作跟踪，默认步行策略为 UniLab G1AmpGuardFlat 的 AMP Guard 100200。可以先在 Linux 上运行 MuJoCo 仿真，再用同一份配置在 Jetson Orin NX 上做推理自检。GIF 中的 `CMD` 为前向速度指令，右下角为仿真时间。
 
 控制器参考了宇树 mjlab 的状态机组织方式。仿真和真机共用状态机、策略选择和手柄绑定，仿真还可以用键盘模拟遥控器。[Unitree RL mjlab](https://github.com/unitreerobotics/unitree_rl_mjlab) · [Unitree SDK2](https://github.com/unitreerobotics/unitree_sdk2)
 
@@ -36,6 +36,10 @@ export ORT_ROOT=/path/to/onnxruntime-linux-x64-1.22.0
 
 ### 验证动作切换
 
+![G1 在 MuJoCo 中从 SAC 步行切换到 wx145 全身动作，再恢复步行的三个同步视角](simulate/demos/g1-sac-wx145-multiview.gif)
+
+**SAC 与 wx145 三视角回放**　这段独立仿真在第 4 秒从 SAC 步行切入 wx145，第 6 秒回到 SAC。录制脚本随后重新给速，手动操作时需要重新按键或推动摇杆。
+
 要观察步行、动作跟踪、恢复步行和中途停止的完整过程，可直接运行单进程 MuJoCo 测试。`smoke` 目标省去 DDS 和窗口，适合无桌面的开发机。
 
 ```bash
@@ -43,7 +47,7 @@ export ORT_ROOT=/path/to/onnxruntime-linux-x64-1.22.0
 ./build/smoke/bin/g1_sim --motion-cycle "$PWD"
 ```
 
-要测试首页使用的 SAC 模型，可在上述 `--motion-cycle` 命令末尾添加 `--policy sac_2026-12-04_08-29-10_model30000`。标准循环使用 0.30 m/s 的前进指令，首页录制时使用了 0.60 m/s。
+要测试三视角回放中的 SAC 模型，可在上述 `--motion-cycle` 命令末尾添加 `--policy sac_2026-12-04_08-29-10_model30000`。标准循环使用 0.30 m/s 的前进指令，三视角回放使用 0.60 m/s。
 
 默认配置下，一次成功运行会打印以下关键事件。第一次动作结束后，脚本重新给出前进指令。第二次播放时，测试主动发出停止指令，检查控制器能否进入阻尼状态。
 
@@ -82,9 +86,7 @@ MotionDemo -> Passive on stop at 10.4 s
 ./sim.sh --unitree --headless 8 0.3 0 0
 ```
 
-![G1 双手平放起身，切回 SAC 后直接播放 wx145，结束后回到 SAC](simulate/demos/g1-unitree-getup-handoff.gif)
-
-**从仰卧到 SAC 行走**　AMP Guard 100200 负责起身。站稳后，脚本在零速下切换步行策略，再由 SAC 接收 0.60 m/s 的前进指令。仿真第 8.18 秒从 SAC 直接进入 wx145，第 10.18 秒回到 SAC，指令保持为零，直到脚本再次给速。
+[开头的全流程演示](#unitree-g1-29-自由度步行与全身动作跟踪) 使用脚本给速和固定方向的推力。按画面右下角的仿真时间，第 6.22 秒施加推力，第 8.18 秒从 SAC 直接进入 wx145，第 10.18 秒回到 SAC，第 10.88 秒重新给出前进指令。默认 `--cycle` 以 0.30 m/s 验证两种步行策略的动作切换，不施加推力。
 
 窗口打开时，G1 仰卧在地面上，双臂平放在身体两侧，掌心朝下。按 `1` 后，AMP Guard 100200 在零速度指令下起身，双臂可以撑地，站稳后恢复架拳姿态。看到 `Standing - press 2` 再按 `2` 进入 SAC 步行。起立至少需要 2 秒仿真时间，程序还会检查骨盆高度和姿态。按 `Space` 可回到仰卧起点。
 
@@ -326,7 +328,7 @@ MODEL="robots/g1/policy/amp_guard/$POLICY/$POLICY"
 
 ### 添加动作
 
-**wx145 侧视预览**　截取首页同一次 SAC 仿真的第 3.5–6.5 秒。中间 2 秒为全身跟踪，前后各保留 0.5 秒，便于观察切入和收势。
+**wx145 侧视预览**　截取[三视角回放](#验证动作切换)中第 3.5–6.5 秒。中间 2 秒为全身跟踪，前后各保留 0.5 秒，便于观察切入和收势。
 
 ![G1 在 MuJoCo 中执行 wx145 动作并收回手臂](simulate/demos/wx145-mujoco-preview.gif)
 
