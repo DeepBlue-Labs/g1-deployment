@@ -1,0 +1,11 @@
+algorithm: sac_phase
+joints: joints.tsv
+scene: scene_flat_guard_ready.xml
+keyboard:
+  forward: 0.35     # W, m/s
+  backward: 0.35    # S, m/s
+  lateral: 0.18     # A/D, m/s
+  yaw: 0.25         # Q/E, rad/s
+  forward_step: 0.05   # W/S, m/s per press
+  lateral_step: 0.03   # A/D, m/s per press
+  yaw_step: 0.05       # Q/E, rad/s per press

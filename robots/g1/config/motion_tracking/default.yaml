@@ -1,0 +1,3 @@
+algorithm: motion_tracking
+model: policy_motion.onnx
+reference: reference.npz

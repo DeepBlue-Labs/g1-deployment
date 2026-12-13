@@ -1,0 +1,19 @@
+/build/
+/out/
+/deps/unitree_sdk2/
+/robots/g1/policy/**/*.engine
+__pycache__/
+
+# Local verification, training artifacts and offline dependency archives
+/tests/
+/scripts/package.sh
+/scripts/prepare_*.py
+/deps/*.tar.gz
+/robots/g1/policy/**/*.pt
+*.log
+*.pyc
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store

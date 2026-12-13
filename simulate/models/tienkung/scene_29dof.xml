@@ -1,0 +1,7 @@
+<mujoco model="g1_29dof_guard_scene">
+  <include file="g1_29dof.xml" />
+  <option timestep="0.005" integrator="implicitfast" />
+  <keyframe>
+    <key name="guard" qpos="0 0 0.75717 1 0 0 0 -0.38 0 0 0.66 -0.28 0 -0.38 0 0 0.66 -0.28 0 0 0 0 -0.6 0.2 0 -0.8 0 0 0 -0.6 -0.2 0 -0.8 0 0 0" ctrl="-0.38 0 0 0.66 -0.28 0 -0.38 0 0 0.66 -0.28 0 0 0 0 -0.6 0.2 0 -0.8 0 0 0 -0.6 -0.2 0 -0.8 0 0 0" />
+  </keyframe>
+</mujoco>

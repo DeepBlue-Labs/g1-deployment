@@ -1,0 +1,11 @@
+algorithm: amp_guard
+joints: joints.tsv
+scene: amp_guard.xml
+keyboard:
+  forward: 1.0    # W, m/s
+  backward: 0.5    # S, m/s
+  lateral: 0.5     # A/D, m/s
+  yaw: 0.25         # Q/E, rad/s
+  forward_step: 0.05   # W/S, m/s per press
+  lateral_step: 0.03   # A/D, m/s per press
+  yaw_step: 0.05       # Q/E, rad/s per press

@@ -1,0 +1,11 @@
+algorithm: tienkung_v9
+joints: tienkung_joints.tsv
+scene: tienkung/scene_29dof.xml
+keyboard:
+  forward: 0.35     # W, m/s
+  backward: 0.10    # S, m/s
+  lateral: 0.10     # A/D, m/s
+  yaw: 0.25         # Q/E, rad/s
+  forward_step: 0.05   # W/S, m/s per press
+  lateral_step: 0.05   # A/D, m/s per press
+  yaw_step: 0.10       # Q/E, rad/s per press

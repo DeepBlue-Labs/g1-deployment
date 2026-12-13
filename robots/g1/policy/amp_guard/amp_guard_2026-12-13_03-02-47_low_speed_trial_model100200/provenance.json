@@ -1,0 +1,14 @@
+{
+  "run": "G1AmpGuardFlat/2026-12-13_03-02-47_mjwarp/low_speed/trial",
+  "checkpoint": "model_100200.pt",
+  "sha256": "bf636b803ea930c3a81fe3416d3586ece49a846b48d0a9f8df66b2162d921679",
+  "input": [
+    1,
+    384
+  ],
+  "output": [
+    1,
+    29
+  ],
+  "obs_normalization": "embedded"
+}

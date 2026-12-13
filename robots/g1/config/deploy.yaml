@@ -1,0 +1,11 @@
+loco:
+  policy: amp_guard/amp_guard_2026-12-13_03-02-47_low_speed_trial_model100200
+motion:
+  primary:
+    policy: motion_tracking/motion_wx145_stable_v2_20000
+    gamepad: R2+X
+    keyboard: M
+  secondary:
+    policy: gesture/gesture_example
+    gamepad: R2+Y
+    keyboard: N

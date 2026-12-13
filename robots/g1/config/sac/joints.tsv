@@ -1,0 +1,30 @@
+# dds_id joint q_default kp kd q_min q_max torque_limit_Nm
+ 0 left_hip_pitch_joint        -0.312 40.179 2.558 -2.5307 2.8798 88
+ 1 left_hip_roll_joint         0 99.098 6.309 -0.5236 2.9671 139
+ 2 left_hip_yaw_joint          0 40.179 2.558 -2.7576 2.7576 88
+ 3 left_knee_joint             0.669 99.098 6.309 -0.087267 2.8798 139
+ 4 left_ankle_pitch_joint      -0.363 28.501 1.814 -0.87267 0.5236 50
+ 5 left_ankle_roll_joint       0 28.501 1.814 -0.2618 0.2618 50
+ 6 right_hip_pitch_joint       -0.312 40.179 2.558 -2.5307 2.8798 88
+ 7 right_hip_roll_joint        0 99.098 6.309 -2.9671 0.5236 139
+ 8 right_hip_yaw_joint         0 40.179 2.558 -2.7576 2.7576 88
+ 9 right_knee_joint            0.669 99.098 6.309 -0.087267 2.8798 139
+10 right_ankle_pitch_joint     -0.363 28.501 1.814 -0.87267 0.5236 50
+11 right_ankle_roll_joint      0 28.501 1.814 -0.2618 0.2618 50
+12 waist_yaw_joint             0 40.179 2.558 -2.618 2.618 88
+13 waist_roll_joint            0 28.501 1.814 -0.52 0.52 50
+14 waist_pitch_joint           0 28.501 1.814 -0.52 0.52 50
+15 left_shoulder_pitch_joint   -0.587282538 14.251 0.907 -3.0892 2.6704 25
+16 left_shoulder_roll_joint    0.789780676 14.251 0.907 -1.5882 2.2515 25
+17 left_shoulder_yaw_joint     0.095782407 14.251 0.907 -2.618 2.618 25
+18 left_elbow_joint            -0.177242011 14.251 0.907 -1.0472 2.0944 25
+19 left_wrist_roll_joint       -0.156315222 14.251 0.907 -1.97222 1.97222 25
+20 left_wrist_pitch_joint      -0.257687509 16.778 1.068 -1.61443 1.61443 5
+21 left_wrist_yaw_joint        0.258898973 16.778 1.068 -1.61443 1.61443 5
+22 right_shoulder_pitch_joint  -0.793529689 14.251 0.907 -3.0892 2.6704 25
+23 right_shoulder_roll_joint   -0.385062605 14.251 0.907 -2.2515 1.5882 25
+24 right_shoulder_yaw_joint    0.385207117 14.251 0.907 -2.618 2.618 25
+25 right_elbow_joint           -0.66442585 14.251 0.907 -1.0472 2.0944 25
+26 right_wrist_roll_joint      0.584146798 14.251 0.907 -1.97222 1.97222 25
+27 right_wrist_pitch_joint     -0.149958283 16.778 1.068 -1.61443 1.61443 5
+28 right_wrist_yaw_joint       0.09693554 16.778 1.068 -1.61443 1.61443 5

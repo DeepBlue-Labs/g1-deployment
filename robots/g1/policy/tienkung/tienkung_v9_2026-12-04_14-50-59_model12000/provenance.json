@@ -1,0 +1,18 @@
+{
+  "experiment": "2026-12-04_14-50-59_g1_guard_v9_steady_torso_12001",
+  "profile": "v9",
+  "algorithm_revision": "raw_amp_timeout_std_2",
+  "reward_revision": "mat_tienkung_torso_1",
+  "checkpoint_iteration": 12000,
+  "num_envs": 4096,
+  "seed": 42,
+  "completed_iterations": 12001,
+  "final_amp_mix": 0.05,
+  "checkpoint": {
+    "name": "model_12000.pt",
+    "sha256": "2cdad20d6e6e12c401e3ff31b8f59098d84eca768b2a74e0e704f3d983589df7"
+  },
+  "original_control_layout_sha256": "d269dec84f064430052c01b5ca496cadb0505048f1f4a1f4d3b75c84435bd544",
+  "g1_asset_manifest_sha256": "6fd048f8f5631d4b8c1af71cfe8cd3b3433ff1b8bda61f4c0e98499c32313425",
+  "exporter_sha256": "ee9ead6c858002200eb9981f32e333cbb37c01dca51556555b219b61080c1d9a"
+}
